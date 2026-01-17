@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flask Demo - Student Management</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }
+        .container { background-color: white; padding: 30px; border-radius: 8px; max-width: 800px; }
+        h1 { color: #2c3e50; }
+        h2 { color: #34495e; margin-top: 30px; }
+        .endpoint { background-color: #ecf0f1; padding: 15px; margin: 10px 0; border-radius: 5px; border-left: 4px solid #3498db; }
+        .method { display: inline-block; padding: 3px 8px; background-color: #3498db; color: white; border-radius: 3px; font-weight: bold; margin-right: 10px; }
+        .method.post { background-color: #e74c3c; }
+        .code { background-color: #2c3e50; color: #2ecc71; padding: 10px; border-radius: 5px; font-family: monospace; margin-top: 10px; }
+        a { color: #3498db; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Flask Demo - Student Management</h1>
+        <p>This is a simple Flask app demonstrating key concepts for classroom learning.</p>
+        
+        <h2>Available Endpoints:</h2>
+        
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <strong><a href="/">/</a></strong> - Simple text response
+            <div class="code">Returns: "Welcome to Flask Demo! 🚀"</div>
+        </div>
+        
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <strong><a href="/students">/students</a></strong> - Render template with data
+            <div class="code">Renders HTML template and passes student list</div>
+        </div>
+        
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <strong><a href="/api/students">/api/students</a></strong> - Return JSON data
+            <div class="code">Returns students as JSON (REST API)</div>
+        </div>
+        
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <strong><a href="/search?name=Alice&grade=A">/search?name=Alice&grade=A</a></strong> - GET with query parameters
+            <div class="code">Access query parameters: request.args.get("name")</div>
+        </div>
+        
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <span class="method post">POST</span>
+            <strong><a href="/add-student">/add-student</a></strong> - Form handling
+            <div class="code">GET: Show form | POST: Process form data (request.form.get())</div>
+        </div>
+        
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <strong><a href="/student/1">/student/&lt;int:student_id&gt;</a></strong> - URL parameters
+            <div class="code"><a href="/student/1">Example: /student/1</a> (get student by ID)</div>
+        </div>
+        
+        <h2>What You'll Learn:</h2>
+        <ul>
+            <li>✅ Basic routes and responses</li>
+            <li>✅ Rendering templates with data (Jinja2)</li>
+            <li>✅ Returning JSON responses</li>
+            <li>✅ Handling GET query parameters</li>
+            <li>✅ Handling POST form data</li>
+            <li>✅ URL parameters and routing</li>
+            <li>✅ HTTP methods (GET, POST)</li>
+        </ul>
+    </div>
+</body>
+</html>

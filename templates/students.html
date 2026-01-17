@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students - Flask Template Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }
+        .container { background-color: white; padding: 30px; border-radius: 8px; max-width: 600px; }
+        h1 { color: #2c3e50; }
+        .student { background-color: #ecf0f1; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .student strong { color: #2980b9; }
+        a { color: #3498db; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student List</h1>
+        <p>This page demonstrates: <strong>Rendering templates with data</strong></p>
+        
+        <h2>All Students:</h2>
+        {% for student in students %}
+        <div class="student">
+            <strong>{{ student.name }}</strong> (ID: {{ student.id }}) - Grade: <span style="color: #27ae60; font-weight: bold;">{{ student.grade }}</span>
+            <br>
+            <a href="/student/{{ student.id }}">View Details →</a>
+        </div>
+        {% endfor %}
+        
+        <hr style="margin-top: 30px;">
+        <a href="/add-student">Add New Student</a> | 
+        <a href="/api/students">View as JSON</a> | 
+        <a href="/">← Back to Home</a>
+    </div>
+</body>
+</html>

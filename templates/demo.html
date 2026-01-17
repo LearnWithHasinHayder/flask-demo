@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flask Demo - All Endpoints</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }
+        .container { background-color: white; padding: 30px; border-radius: 8px; max-width: 900px; }
+        h1 { color: #2c3e50; }
+        h2 { color: #34495e; margin-top: 30px; }
+        .endpoint { background-color: #ecf0f1; padding: 20px; margin: 15px 0; border-radius: 5px; border-left: 4px solid #3498db; }
+        .method { 
+            display: inline-block; 
+            padding: 5px 10px; 
+            background-color: #3498db; 
+            color: white; 
+            border-radius: 3px; 
+            font-weight: bold; 
+            margin-right: 10px; 
+            font-size: 0.9em;
+        }
+        .method.post { background-color: #e74c3c; }
+        .method.json { background-color: #9b59b6; }
+        .code { 
+            background-color: #2c3e50; 
+            color: #2ecc71; 
+            padding: 12px; 
+            border-radius: 5px; 
+            font-family: monospace; 
+            margin-top: 10px; 
+            overflow-x: auto;
+        }
+        a { color: #3498db; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .url { font-weight: bold; color: #2980b9; }
+        .description { margin-top: 8px; color: #555; }
+        .learning { background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Flask Demo - Complete Guide</h1>
+        <p>This app demonstrates essential Flask concepts with working examples.</p>
+        
+        <h2>1. Simple Text Response</h2>
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <span class="url"><a href="/">/</a></span>
+            <div class="description">Returns a simple text response</div>
+            <div class="code">return "Welcome to Flask Demo! 🚀"</div>
+        </div>
+        
+        <h2>2. Render HTML Template with Data</h2>
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <span class="url"><a href="/students">/students</a></span>
+            <div class="description">Render template and pass a list of students</div>
+            <div class="code">return render_template("students.html", students=students)</div>
+        </div>
+        
+        <h2>3. Return JSON Response</h2>
+        <div class="endpoint">
+            <span class="method json">JSON</span>
+            <span class="url"><a href="/api/students">/api/students</a></span>
+            <div class="description">Return data as JSON (REST API)</div>
+            <div class="code">return jsonify(students)</div>
+        </div>
+        
+        <h2>4. Handle GET Query Parameters</h2>
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <span class="url"><a href="/search?name=Alice&grade=A">/search?name=Alice&grade=A</a></span>
+            <div class="description">Access URL query parameters</div>
+            <div class="code">name = request.args.get("name")<br>grade = request.args.get("grade")</div>
+        </div>
+        
+        <h2>5. Form Handling - GET & POST</h2>
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <span class="method post">POST</span>
+            <span class="url"><a href="/add-student">/add-student</a></span>
+            <div class="description">
+                GET: Display form | POST: Process form data
+            </div>
+            <div class="code">
+                # GET request<br>
+                if request.method == "POST":<br>
+                &nbsp;&nbsp;name = request.form.get("name")<br>
+                &nbsp;&nbsp;grade = request.form.get("grade")
+            </div>
+        </div>
+        
+        <h2>6. URL Parameters / Dynamic Routes</h2>
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <span class="url"><a href="/student/1">/student/&lt;int:student_id&gt;</a></span>
+            <div class="description">Route with URL parameter - Example: /student/1</div>
+            <div class="code">@app.route("/student/&lt;int:student_id&gt;")<br>def get_student(student_id):</div>
+        </div>
+        
+        <div class="learning">
+            <h3>What You'll Learn:</h3>
+            <ul>
+                <li>Basic Flask route creation (@app.get and @app.post)</li>
+                <li>Returning plain text responses</li>
+                <li>Rendering HTML templates with Jinja2 ({{ variable }})</li>
+                <li>Passing data from Python to templates</li>
+                <li>Returning JSON data (REST API)</li>
+                <li>Handling HTTP methods (GET, POST)</li>
+                <li>Accessing query parameters (request.args.get())</li>
+                <li>Accessing form data (request.form.get())</li>
+                <li>Dynamic URL parameters (&lt;int:id&gt;)</li>
+                <li>Template loops and conditionals</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
